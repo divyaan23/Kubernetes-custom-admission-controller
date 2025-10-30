@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ztac-webhook
+  namespace: ztac-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ztac-webhook
+  template:
+    metadata:
+      labels:
+        app: ztac-webhook
+    spec:
+      containers:
+        - name: webhook
+          image: testtech.azurecr.io/ztac-webhook:latest
+          ports:
+            - containerPort: 8443
+          volumeMounts:
+            - name: tls-certs
+              mountPath: "/tls"
+              readOnly: true
+      volumes:
+        - name: tls-certs
+          secret:
+            secretName: ztac-tls
