@@ -18,10 +18,10 @@ def validate():
         if not any(image.startswith(reg) for reg in trusted_registries):
             violations.append(f"Image {image} not from trusted registry.")
 
-    # --- Rule 2: Require 'network-policy' label ---
+    # --- Rule 2: Require 'environment' label ---
     labels = pod.get("metadata", {}).get("labels", {})
-    if "network-policy" not in labels:
-        violations.append("Pod missing required label: network-policy")
+    if "environment" not in labels:
+        violations.append("Pod missing required label: environment")
 
     # --- Build AdmissionReview-compliant response ---
     if violations:
@@ -44,7 +44,6 @@ def validate():
     }
 
     return jsonify(admission_response)
-
 
 if __name__ == "__main__":
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

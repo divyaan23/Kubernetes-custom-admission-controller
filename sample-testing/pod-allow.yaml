@@ -6,4 +6,4 @@ metadata:
 spec:
   containers:
   - name: nginx
-    image: myorg.azurecr.io/nginx:1.23
+    image: testtech.azurecr.io/nginx:latest
